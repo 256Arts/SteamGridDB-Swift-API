@@ -13,12 +13,14 @@ To use this package, put the following in the `dependencies` of your `Package.sw
 ## Contents
 
 ```swift
+import SteamGridDBSwiftAPI
+
 // Configure database
 let db = SteamGridDB(apiKey: "<YOUR KEY>")
 db.includeAdultContent = true
 
 // Fetch game info
-let results = try await db.search(query: <GAME NAME>)
+let results = try await db.search(query: "<GAME NAME>")
 let gameInfo = try await db.game(id: <GAME ID>)
 
 // Fetch images
