@@ -16,7 +16,7 @@ To use this package, put the following in the `dependencies` of your `Package.sw
 import SteamGridDBSwiftAPI
 
 // Configure database
-let db = SteamGridDB(apiKey: "<YOUR KEY>")
+var db = SteamGridDB(apiKey: "<YOUR KEY>")
 db.includeAdultContent = true
 
 // Fetch game info

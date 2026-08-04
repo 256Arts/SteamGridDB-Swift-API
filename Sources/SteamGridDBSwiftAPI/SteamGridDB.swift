@@ -7,7 +7,7 @@
 
 import Foundation
 
-public class SteamGridDB {
+public struct SteamGridDB: Sendable {
     
     public init(apiKey: String) {
         self.apiKey = apiKey
@@ -72,8 +72,7 @@ public class SteamGridDB {
     
     let apiKey: String
     let baseURL = "https://www.steamgriddb.com/api/v2"
-    let decoder = JSONDecoder()
-    
+
     func makeQueryItems(mimeTypes: [MimeType], limit: Int?, page: Int?) -> [URLQueryItem] {
         var queryItems = [
             URLQueryItem(name: "mimes", value: mimeTypes.map({ $0.rawValue }).joined(separator: ","))
@@ -99,7 +98,7 @@ public class SteamGridDB {
         var request = URLRequest(url: url)
         request.addValue("Bearer " + apiKey, forHTTPHeaderField: "Authorization")
         let (data, _) = try await URLSession.shared.data(for: request)
-        return try decoder.decode(T.self, from: data)
+        return try JSONDecoder().decode(T.self, from: data)
     }
     
 }
