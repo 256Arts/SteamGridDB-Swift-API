@@ -1,10 +1,3 @@
-//
-//  Decodables.swift
-//  SteamGridDBSwiftAPI
-//
-//  Created by 256 Arts on 2025-11-09.
-//
-
 import Foundation
 
 public struct Game: Decodable, Identifiable, Sendable {

@@ -1,9 +1,3 @@
-//
-//  Parameters.swift
-//  SteamGridDBSwiftAPI
-//
-//  Created by 256 Arts on 2025-11-10.
-//
         
 import Foundation
 
